@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ghrici &amp; Grey | Property Gallery</title>
+<meta name="description" content="Ghrici &amp; Grey Properties &amp; Realty: new launch and subsale condos, landed homes and commercial property in the Klang Valley.">
+<meta property="og:title" content="Ghrici &amp; Grey | Property Gallery">
+<meta property="og:description" content="New launch and subsale property in the Klang Valley. Browse listings and enquire on WhatsApp.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+SC:wght@500&family=Hanken+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6f6f6c;--line:#e3e3e0;
+--sky:#f2f2f0;--far:#e2e2df;--far2:#d0d0cc;--wall:#fff;--shade:#111;--glass:#111;--glass2:#6a6a67;--ground:#e9e9e6;
+--serif:"Cormorant Garamond",Garamond,Georgia,serif;--caps:"Cormorant SC","Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+.tr{font-family:var(--caps);font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:14px;font-variant-numeric:lining-nums}
+nav{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:22px}
+.logo img{display:block;height:58px;width:auto;filter:invert(1)}
+nav div{display:flex;gap:30px}
+nav div a{text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
+nav div a:hover{border-color:var(--ink)}
+
+.hero{position:relative;height:min(100svh,66vw);min-height:560px;overflow:hidden;background:#111;color:#fff;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,0) 22%),linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.42) 40%,rgba(0,0,0,0) 72%)}
+.ht{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,6vw,80px)}
+h1{font:400 clamp(42px,5.8vw,80px)/1 var(--serif);text-shadow:0 2px 24px rgba(0,0,0,.35);margin:0 0 30px;max-width:9.5em;letter-spacing:-.01em}
+.cta{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 28px;background:var(--ink);color:#fff;text-decoration:none;border:1px solid var(--ink);transition:background .25s,color .25s}
+.cta:hover{background:transparent;color:var(--ink)}
+.hero .cta{background:#fff;color:var(--ink);border-color:#fff}.hero .cta:hover{background:transparent;color:#fff}
+@media(max-width:760px){.hero{height:88svh;min-height:480px}.hero img{object-position:62% 50%}.logo img{height:46px}nav div a.hide{display:none}}
+.pic img,.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{transform:scale(1.04)}.pic img{object-position:50% 22%}
+.gw{position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/10;background:var(--sky)}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;scroll-snap-align:start}.gal img.fit{object-fit:contain;background:#14161a}
+.gb{position:absolute;bottom:14px;right:14px;display:flex;gap:8px}
+.gb button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.gn{position:absolute;bottom:24px;left:18px;color:#fff;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+.bar{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-block:clamp(64px,9vw,128px) 24px}
+h2{font:400 clamp(34px,4vw,52px)/1 var(--serif);margin:0}
+.filters{display:flex;gap:26px;flex-wrap:wrap}
+.filters button{background:none;border:0;color:var(--mute);padding:10px 0;cursor:pointer;border-bottom:1px solid transparent}
+.filters sup{font-size:10px;letter-spacing:.05em;margin-left:2px;vertical-align:4px}.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+
+#list{border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:clamp(460px,78vh,780px);background:#f0efec}
+.item:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#111;color:#fff}
+.item:nth-child(even) .pic{order:2}
+.item:nth-child(even) .kind,.item:nth-child(even) .loc{color:#a5a5a1}
+.item:nth-child(even) .specs{border-color:#333}
+.item:nth-child(even) .more{border-color:#fff}
+.pic{all:unset;display:block;cursor:pointer;background:var(--sky);overflow:hidden;position:relative}
+.item .pic{height:100%}
+.pic svg{display:block;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pic:hover svg{transform:scale(1.04)}
+.txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,5vw,88px)}
+.kind{color:var(--mute);margin:0 0 16px}
+h3{font:400 clamp(38px,4.4vw,62px)/1 var(--serif);margin:0}
+.loc{color:var(--mute);margin:12px 0 0}
+.price{font:500 clamp(26px,2.6vw,34px)/1 var(--serif);margin:32px 0 0}
+.specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 34px;padding:16px 0;border-block:1px solid #d6d5d1}
+.more{all:unset;cursor:pointer;align-self:flex-start;display:inline-flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ink)}
+.more span{transition:transform .25s}.more:hover span{transform:translateX(6px)}
+@media(max-width:760px){.item,.item:nth-child(even){grid-template-columns:minmax(0,1fr);min-height:0}.item:nth-child(even) .pic{order:0}.item .pic{height:auto;aspect-ratio:4/3}.txt{padding:32px max(5vw,16px) 44px}}
+.d .pic{aspect-ratio:16/9}
+.txt>*{max-width:520px}
+@media(max-width:760px){
+ .item .pic{aspect-ratio:1/1}
+ .txt{padding:28px 20px 44px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:24px;width:100%;margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
+ .filters::-webkit-scrollbar{display:none}.filters button{flex:none}
+ .bar{padding-block:56px 18px;gap:14px}
+ footer .w{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ dialog{width:100vw;height:100dvh;max-height:100dvh;margin:0}
+ .gal{aspect-ratio:4/3}
+ .d{padding:26px 20px 24px}
+ .d .cta{width:100%;justify-content:center}
+ .d{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+ .x{top:12px;right:12px}
+ footer{padding-bottom:0}
+}
+:focus-visible{outline:1px solid var(--ink);outline-offset:5px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 10px 28px rgba(0,0,0,.32);transition:transform .25s}
+.fab svg{width:30px;height:30px}.fab:hover{transform:scale(1.07)}
+@media(min-width:761px){.fab{right:28px;bottom:28px;width:64px;height:64px}.fab svg{width:32px;height:32px}}
+
+.dark{background:var(--ink);color:#fff;border-top:1px solid #2a2a2a}
+.dark .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 40px;padding-block:clamp(44px,6vw,80px)}
+.dark h2{grid-column:1/-1;max-width:16ch;font-size:clamp(30px,3.4vw,44px)}
+.dark b{display:block;font:400 25px/1.15 var(--serif);margin-bottom:10px}
+.dark p{margin:0;color:#a9a9a5;font-size:15px}
+.dark .cta{grid-column:1/-1;background:#fff;color:var(--ink);border-color:#fff;justify-self:start}
+.dark .cta:hover{background:transparent;color:#fff}
+footer{background:var(--ink);color:#a9a9a5;border-top:1px solid #2a2a2a}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:36px;font-size:14px}
+footer img{height:46px;width:auto;filter:invert(1)}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(880px,100vw);max-width:100vw;max-height:100dvh;overflow:auto}
+dialog::backdrop{background:rgba(255,255,255,.82);backdrop-filter:blur(6px)}
+dialog[open]{box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.x{position:absolute;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:50%;background:var(--ink);color:#fff;font:300 24px/1 "Hanken Grotesk",sans-serif;cursor:pointer;z-index:2}
+.d{padding:32px clamp(20px,4vw,48px) 44px}
+.d h3{font-size:clamp(36px,4.6vw,52px)}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));margin:28px 0;border-top:1px solid var(--ink)}
+dl div{padding:14px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);font-size:12.5px!important}dd{margin:2px 0 0;font-weight:400}dd small{color:var(--mute);font-size:13px;font-weight:300}
+ul{padding:0;margin:0 0 32px;list-style:none}
+li{padding:6px 0}li::before{content:"";display:inline-block;width:18px;height:1px;background:var(--ink);vertical-align:middle;margin-right:14px}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+.d .price{margin-top:26px}
+.facts{display:block;margin:30px 0 34px;border-top:1px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:15px 0;border-bottom:1px solid var(--line)}
+.facts dt{flex:none}.facts dd{margin:0;text-align:right;font-weight:400}
+@media(min-width:761px){.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+.hl{color:var(--mute);font-size:12.5px!important;margin:0 0 8px}
+.d ul{margin-bottom:34px}
+</style>
+</head>
+<body>
+<nav class="w"><a class="logo" href="#top" id="top"><img src="logo-mono.png" width="420" height="142" alt="Ghrici &amp; Grey Properties &amp; Realty"></a><div class="tr"><a class="hide" href="#listings">Listings</a><a class="hide" href="#about">About</a><a class="wa" target="_blank" rel="noopener" href="#">Enquire</a></div></nav>
+
+<section class="hero">
+<img src="photos/house-corner.jpg" width="1179" height="1055" alt="Modern two-storey house with a deep concrete roof, timber screens and a tropical garden">
+<div class="w ht"><h1>Find your next home in the Klang Valley</h1><a class="cta tr" href="#listings">View listings</a></div>
+</section>
+
+<section id="listings">
+<div class="w"><div class="bar"><h2>Listings</h2><div class="filters" id="filters" role="group" aria-label="Filter by type"></div></div></div>
+<div id="list"></div>
+</section>
+
+<section class="dark" id="about"><div class="w">
+<h2>Personal service, start to finish</h2>
+<div><b>Viewings on your schedule</b><p>Weekdays and weekends, in person or by video call.</p></div>
+<div><b>New launch and subsale</b><p>Developer projects alongside resale homes and commercial lots.</p></div>
+<a class="cta tr wa" target="_blank" rel="noopener" href="#">WhatsApp us</a>
+</div></section>
+<footer><div class="w"><img src="logo-mono.png" width="420" height="142" alt="Ghrici &amp; Grey"><span>REN No. to be added</span></div></footer>
+
+<a class="fab wa" id="fab" target="_blank" rel="noopener" href="#" aria-label="Chat with us on WhatsApp, +60 11-3326 7028"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.8 12.8 0 0 0 5 22.5L3.4 28.6l6.3-1.6A12.8 12.8 0 1 0 16 3.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.7 9.5c.45-.1.85.05 1.05.45l1.3 3c.17.4.08.8-.2 1.1l-.95 1c.9 1.8 2.35 3.25 4.15 4.15l1-.95c.3-.28.7-.37 1.1-.2l3 1.3c.4.2.55.6.45 1.05-.4 1.6-1.85 2.6-3.45 2.4-4.7-.6-8.5-4.4-9.1-9.1-.2-1.6.8-3.05 2.4-3.45z" fill="currentColor"/></svg></a>
+<dialog id="dlg"><button class="x" id="x" aria-label="Close">×</button><div id="db"></div><a class="fab" id="fab2" target="_blank" rel="noopener" href="#" aria-label="Ask about this property on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.8 12.8 0 0 0 5 22.5L3.4 28.6l6.3-1.6A12.8 12.8 0 1 0 16 3.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.7 9.5c.45-.1.85.05 1.05.45l1.3 3c.17.4.08.8-.2 1.1l-.95 1c.9 1.8 2.35 3.25 4.15 4.15l1-.95c.3-.28.7-.37 1.1-.2l3 1.3c.4.2.55.6.45 1.05-.4 1.6-1.85 2.6-3.45 2.4-4.7-.6-8.5-4.4-9.1-9.1-.2-1.6.8-3.05 2.4-3.45z" fill="currentColor"/></svg></a></dialog>
+
+<script>
+{
+const NUM="601133267028";
+const P=[
+{n:"AKASA",t:"Condo",s:"Completed",p:"From RM 570,888",l:"Cheras South",sz:"850 – 2,048 sq ft",ten:"Freehold",done:"2021",
+ img:["exterior-night","show-unit","resort-pool","leisure-pool","sky-garden","gourmet-kitchen","gym","lap-pool"].map(f=>"photos/akasa/"+f+".jpg"),
+ cap:["Exterior","Show unit","Resort pool","Leisure pool","Sky garden","Gourmet kitchen","Gymnasium","Olympic-length lap pool"],
+ info:[["Title","Commercial under HDA"],["Tenure","Freehold"],["Built-up","850 – 2,048 sq ft"],["Price per sq ft","RM 672 psf<br><small>Gross, smallest unit</small>"],["Completion","2021"],["Land area","9.65 acres"],["Blocks","3 blocks, 998 units"],["Floors","Tower A: 35 levels<br>Towers B &amp; C: 29 levels"],["Units per floor","Tower A: 22<br>Towers B &amp; C: 9"],["Lifts per floor","Tower A: 5 + 1<br>Towers B &amp; C: 2 + 1"],["Car parks","2 – 3 per unit<br>Levels B1 – L6"],["Maintenance","About RM 0.33 psf<br>+ 10% sinking fund"],["Security","3-tier security"]],
+ note:"Price is gross for the smallest unit.",
+ pts:["Resort pool, leisure pool and Olympic-length lap pool","Sky garden and gourmet kitchen","Gymnasium"]},
+{n:"Accent Residences",t:"Condo",s:"New launch",p:"From RM 1,091,000",l:"Petaling Jaya",bed:"3 – 4",sz:"1,165 – 1,880 sq ft",ten:"Leasehold",done:"Q4 2030 (est.)",
+ img:["exterior","living-dining","dining","kitchen","bedroom","wardrobe","study","private-entrance","pool","gym","communal-lounge","residents-lounge","arrival","lift-lobby","play-area"].map(f=>"photos/accent/"+f+".jpg"),
+ cap:["Exterior","Living and dining","Dining area","Kitchen","Bedroom","Bedroom wardrobe","Window study","Private entrance","Swimming pool","Gymnasium","Communal lounge","Residents' lounge","Arrival porte cochère","Lift lobby","Children's play area"],
+ info:[["Title","Commercial HDA"],["Tenure","Leasehold"],["Built-up","1,165 – 1,880 sq ft"],["Bedrooms","3 – 4"],["Price range","RM 1,091,000 – RM 2,458,000<br><small>Gross</small>"],["Price per sq ft","RM 878 – RM 1,130 psf<br><small>Gross</small>"],["Launch","Q3 2026"],["Completion","Q4 2030<br><small>Estimated</small>"],["Land area","2.172 acres"],["Blocks","1 block, 38 storeys"],["Units","258 units<br><small>231 serviced apartments + 27 SAMM</small>"],["Units per floor","8"],["Lifts per floor","Private lift lobby + 1"],["Car parks","Min. 2 per unit<br><small>Limited units with 2 + 1 or 3. Residence and visitor L1 – L7, retail in basement</small>"],["Maintenance","About RM 0.47 psf<br><small>Estimate, incl. sinking fund</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross. Maintenance fee and completion date are estimates.",
+ pts:["Private lift lobby, only 8 units per floor","Swimming pool, gymnasium and residents' lounges","Children's play area and arrival porte cochère"]},
+{n:"AETAS",t:"Condo",p:"From RM 2,408,800",l:"Taman Desa",bed:"3+1 – 5+1",sz:"2,400 – 7,491 sq ft",
+ img:["exterior","courtyard","pool-pavilion","pool-aerial","show-unit","city-view"].map(f=>"photos/aetas/"+f+".jpg"),
+ cap:["Exterior and skyline","Landscaped courtyard","Poolside pavilion","Pool from above","Show unit","View towards the city"],
+ info:[["Title","Residential"],["Built-up","2,400 – 7,491 sq ft"],["Bedrooms","3+1 – 5+1"],["Price range","RM 2,408,800 – RM 8,251,800<br><small>Gross</small>"],["Price per sq ft","RM 851 – RM 1,121 psf<br><small>Gross</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross.",
+ pts:["Infinity pool and poolside pavilion with city views","Landscaped courtyard gardens","Large layouts from 2,400 sq ft, up to 5+1 bedrooms"]},
+{n:"Alamanda Heights",t:"Condo",s:"New launch",p:"From RM 565,000",l:"Seri Kembangan",bed:"3+1",sz:"971 – 1,050 sq ft",ten:"Freehold",done:"Q1 2030 (est.)",
+ img:["exterior","aerial","infinity-pool","drop-off","lift-lobby","lift-lobby-2","facility-lobby","floor-lobby","living-dining","kitchen","dining"].map(f=>"photos/alamanda/"+f+".jpg"),
+ cap:["Exterior","Pool deck and playground","Infinity pool","Drop-off area","Lift lobby","Lift lobby","Facility floor lobby","Typical floor lift lobby","Living and dining","Kitchen","Dining and pantry"],
+ info:[["Title","Residential"],["Tenure","Freehold"],["Built-up","971 – 1,050 sq ft"],["Bedrooms","3+1"],["Price range","RM 565,000 – RM 695,800<br><small>Gross</small>"],["Price per sq ft","RM 565 – RM 680 psf<br><small>Gross</small>"],["Launch","Q1 2026"],["Completion","48 months<br><small>Est. Q1 2030</small>"],["Land area","3.090 acres"],["Development","1 block, 36 floors, 440 units"],["Units per floor","10 – 15"],["Lifts per floor","4 + 1"],["Car parks","2 – 3 per unit<br><small>Levels 1 – 5</small>"],["Maintenance","RM 0.28 psf (est.)<br><small>Excludes car park accessory parcel</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross. Maintenance fee and completion date are estimates.",
+ pts:["Freehold 3+1 bedroom homes from RM 565,000","Infinity pool, playground and landscaped deck","2 – 3 car parks for every unit"]},
+{n:"Alstonia",t:"Condo",s:"Completed",p:"From RM 722,600",l:"Bukit Rahman Putra",bed:"3 – 4+2",sz:"1,001 – 3,600 sq ft",ten:"Freehold",done:"Q4 2024",
+ img:["villa-pool","entrance","landscaped-pool","poolside-gym","outdoor-lounge","drop-off","balcony-view","heights-living","heights-bedroom","heights-dining","villa-exterior","villa-street","villa-living"].map(f=>"photos/alstonia/"+f+".jpg"),
+ cap:["Garden Villas by the pool","Guarded entrance","Landscaped pool","Poolside gymnasium","Outdoor lounge","Drop-off area","Garden Heights balcony view","Garden Heights Type A living","Garden Heights Type A master bedroom","Garden Heights Type C living and dining","Garden Villa exterior","Garden Villas streetscape","Garden Villa living room"],
+ info:[["Title","Residential"],["Tenure","Freehold"],["Built-up","1,001 – 3,600 sq ft"],["Bedrooms","3 – 4+2"],["Price range","RM 722,600 – RM 2,160,800<br><small>Gross</small>"],["Price per sq ft","Est. RM 771 psf<br><small>Gross</small>"],["Launch","2019"],["Completion","Q4 2024"],["Land area","4.11 acres"],["Development","1 block, 24 floors<br><small>214 condo units (Garden Heights) and 31 villas (Garden Villa)</small>"],["Units per floor","9"],["Lifts per floor","3"],["Car parks","Type A and B: 2 · Type C: 3<br><small>LG1 – LG2; see sales chart for car park unit numbers</small>"],["Maintenance","Garden Heights: based on share units<br><small>Garden Villa: based on land size</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross. Price per sq ft is an estimate.",
+ pts:["Garden Heights condos and Garden Villas in one freehold development","Guarded entrance, landscaped pools and a poolside gym","Only 9 units per floor, with 2 – 3 car parks per unit"]},
+{n:"Amara Residence",t:"Condo",s:"Under construction",p:"From RM 574,200",l:"Ara Damansara",sz:"630 – 1,230 sq ft",ten:"Freehold",done:"Q4 2028",
+ img:["exterior","entrance","lobby","sky-pool","sky-gym","courtyard","sky-lounge","playground","coworking","living-dining","bedroom","bathroom"].map(f=>"photos/amara/"+f+".jpg"),
+ cap:["Exterior","Entrance","Lobby","Sky infinity pool","Sky gym","Courtyard garden","Sky lounge","Playground","Co-working space","Living and dining","Bedroom","Bathroom"],
+ info:[["Title","Commercial<br><small>Serviced apartments under HDA Schedule H</small>"],["Tenure","Freehold"],["Built-up","630 – 1,230 sq ft"],["Price range","RM 574,200 – RM 1,073,500<br><small>Gross</small>"],["Price per sq ft","From RM 912 psf<br><small>Gross</small>"],["Launch","Q4 2024"],["Completion","Q4 2028"],["Land area","2.36 acres"],["Development","1 block, 28 floors, 412 units<br><small>Residential units from Level 10</small>"],["Units per floor","22"],["Lifts per floor","6<br><small>4 + 1 middle, plus 1 service lift at the side</small>"],["Car parks","2 per unit<br><small>8 car park levels; some units have 3, see the car park listing</small>"],["Maintenance","RM 0.38 psf<br><small>RM 0.35 psf + 10% sinking fund</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross.",
+ pts:["Freehold serviced apartments in Ara Damansara","Sky infinity pool, sky gym and sky lounge","Co-working space, courtyard garden and playground"]},
+{n:"Amaya Residences",t:"Condo",s:"New launch",p:"From RM 561,000",l:"Bandar Sri Damansara",bed:"1 – 3",bath:"1 – 3",sz:"554 – 1,230 sq ft",ten:"Freehold",done:"Q1 2028 (est.)",
+ img:["exterior","sky-pool","lobby","rooftop-garden","resident-lounge","sky-lounge","sky-gym","sports-court","playground","living","bedroom"].map(f=>"photos/amaya/"+f+".jpg"),
+ cap:["Exterior","Tower A infinity sky pool","Tower B lobby lounge","Tower B rooftop garden","Residents' lounge","Tower B sky lounge","Tower A sky gym","Tower A sky sports court","Indoor playground","Living room","Bedroom"],
+ info:[["Title","Commercial under HDA"],["Tenure","Freehold"],["Built-up","554 – 1,230 sq ft"],["Bedrooms","1 – 3<br><small>A1: 1 bed 1 bath · B1, B1a, C1, D1: 2 bed 2 bath · E1: 3 bed 2 bath · F1: 3 bed 3 bath</small>"],["Price range","RM 561k – RM 1.2 mil<br><small>Gross</small>"],["Price per sq ft","RM 950 – RM 1,000 psf<br><small>Gross</small>"],["Launch","2 Nov 2024<br><small>APDL obtained</small>"],["Completion","Est. Q1 2028<br><small>54 months from SPA</small>"],["Land area","15 acres"],["Development","3 towers, 1,268 units<br><small>Tower A (launching now) and Tower B: 634 units each; Tower C: future launch</small>"],["Floors","68 storeys<br><small>Residential on Levels 13A – 66; facilities on Levels 67 – 68</small>"],["Units per floor","12"],["Lifts per floor","6 + 1 service lift"],["Car parks","Types A – C: 1 · D – E: 2 (tandem) · F: 3<br><small>Type F: 2 tandem + 1 on a different floor. 10 EV car parks on Level 2; speed ramp from Level 2 to 6</small>"],["Maintenance","RM 0.45 psf<br><small>Including sinking fund</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross. Completion date is an estimate.",
+ pts:["Freehold homes from 1 to 3 bedrooms, only 12 units per floor","Infinity sky pool, sky gym and sky sports court","Rooftop garden, residents' lounges and indoor playground"]},
+{n:"Ascott Star Residence",t:"Condo",s:"Completed",p:"From RM 1,509,550",l:"KLCC",sz:"700 – 2,099 sq ft",ten:"Freehold",done:"Q3 2021",
+ img:["rooftop","sky-pool","aerial","sky-park","towers","pool-night","bedroom","suite","bathroom","gym","banquet","karaoke","sports-lounge"].map(f=>"photos/ascott/"+f+".jpg"),
+ cap:["Rooftop sky pool beside the Petronas Towers","Sky pool and city view","Aerial view","Sky park","Tower architecture","Swimming pool at night","Actual unit bedroom","Actual unit suite","Actual unit bathroom","Gymnasium","Banquet hall","Karaoke room","Sports lounge"],
+ info:[["Title","Commercial"],["Tenure","Freehold"],["Built-up","700 – 2,099 sq ft"],["Price","From RM 1,509,550<br><small>Nett</small>"],["Price per sq ft","From RM 2,246 psf<br><small>Nett</small>"],["Completion","Completed<br><small>Signature Retail Q3 2018 · Tower 1 Q4 2019 · Tower 2 Q4 2020 · Tower 3 Q3 2021</small>"],["Towers","Tower 1: 57 storeys · Tower 2: 58 storeys<br><small>Only balance units left in Towers 1 and 2</small>"],["Tower 3","58 storeys<br><small>Levels 7 – 33A: Ascott Star KLCC (not for sale) · Levels 35 – 56: Ascott Star Residence · Ascott-managed units on Levels 35 – 43, 40 units in total</small>"],["Units per floor","10<br><small>M&amp;E levels 30 and 43A: 7 · Levels 53 – 53A: 6 · Levels 55 – 56: 5</small>"],["Lifts per floor","5 passenger lifts + 1 bomba lift"],["Car parks","2,052 bays<br><small>4 basement and 5 podium levels. 1 bay for 1 – 2 bedroom units; 1 + 1 tandem for 3 bedrooms and above</small>"],["Maintenance","RM 0.65 psf<br><small>Including sinking fund</small>"],["Security","Multi-tier security"]],
+ note:"Prices are nett.",
+ pts:["Freehold, completed and next to the Petronas Towers","Rooftop sky pool and sky park with KLCC views","Gym, banquet hall, karaoke room and sports lounge"]},
+{n:"Casa D'Arcadia",t:"Landed",s:"Under construction",p:"From RM 3,235,800",l:"Shah Alam",bed:"4 – 5+1",sz:"3,345 – 4,280 sq ft",ten:"Freehold",done:"Dec 2027 (est.)",
+ img:["semi-d-3-storey","semi-d-2-storey","aerial","landscaped-community","yacht-plaza","adventure-playground","lakeside-walkway","type-a-living","type-a-dining-kitchen","type-b-living","type-b-bedroom","type-c-living","type-c-bedroom","type-d-kitchen-dining","type-d-living"].map(f=>"photos/casa/"+f+".jpg"),
+ cap:["3-storey semi-D","2-storey semi-D","Development from above","Landscaped community","Yacht Plaza","Adventure playground","Lakeside walkway","Type A double-volume living","Type A dining and kitchen","Type B living room","Type B bedroom","Type C living room","Type C bedroom","Type D kitchen and dining","Type D living room"],
+ info:[["Title","Individual title"],["Tenure","Freehold"],["Built-up","3,345 – 4,280 sq ft"],["Bedrooms","4 – 5+1"],["Price range","RM 3,235,800 – RM 3,581,800<br><small>Gross</small>"],["Price per sq ft","RM 756 – RM 815 psf<br><small>Gross</small>"],["Completion","Est. Dec 2027"],["Land area","9.3 acres"],["Type","2-storey and 3-storey semi-D"],["Maintenance","Set by the residents' association<br><small>After completion</small>"],["Security","1 tier of security"]],
+ note:"Prices are gross. Completion date is an estimate.",
+ pts:["Freehold landed homes with individual title, 4 to 5+1 bedrooms","Lakeside walkway, Yacht Plaza and adventure playground","Landscaped community on 9.3 acres"]},
+{n:"Duo Tower",t:"Commercial",s:"Under construction",p:"From RM 2.088 mil",l:"Bangsar South",sz:"1,389 – 3,003 sq ft",ten:"Leasehold",done:"Q4 2027",
+ img:["grand-entrance","exterior","twin-towers","main-lobby","lobby-lounge","landscaped-garden","water-feature","courtyard"].map(f=>"photos/duo/"+f+".jpg"),
+ cap:["Grand entrance","Exterior","Twin towers","Main lobby","Lobby lounge","Landscaped garden","Water feature","Landscaped courtyard"],
+ info:[["Title","Commercial"],["Tenure","Leasehold"],["Built-up","1,389 – 3,003 sq ft"],["Price range","RM 2.088 mil – RM 4.602 mil<br><small>Gross</small>"],["Price per sq ft","RM 1,503 psf<br><small>Gross</small>"],["Completion","Q4 2027"],["Units per floor","See the sales kit<br><small>Unit summary, page 37</small>"],["Lifts per floor","See the sales kit<br><small>Pages 38 – 49</small>"],["Car parks","1 per 1,000 sq ft, floating basis<br><small>Levels B4A – B6, B4, B2 – B3, B1 and LG – LGM</small>"],["Season parking","Bangsar South rates<br><small>Floating bay RM 130/month · Single reserved bay RM 230/month</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross.",
+ pts:["Twin towers in Bangsar South","Grand entrance, landscaped gardens and water features","Spaces from 1,389 to 3,003 sq ft"]},
+{n:"Eaton Residences",t:"Condo",s:"Completed",p:"From RM 1.8 mil",l:"Jalan Kia Peng, KLCC",sz:"635 – 2,982 sq ft",ten:"Leasehold",done:"Q1 2022",
+ img:["tower","cover-day","sky-pool","rooftop","lobby","sky-lounge","sky-gym","meadow","terrace","kitchen","living","skyline-view","actual-pool","actual-living","actual-living-2","actual-bedroom","actual-terrace"].map(f=>"photos/eaton/"+f+".jpg"),
+ cap:["Tower exterior","Tower from the street","Sky infinity pool","Rooftop","Grand lobby","Sky lounge","Sky gym","Adventure meadow","Rooftop terrace","Gourmet kitchen","Living room","Skyline view from inside","Actual photo: infinity pool","Actual photo: living and kitchen","Actual photo: living and dining","Actual photo: bedroom","Actual photo: sky terrace"],
+ info:[["Title","Commercial under HDA"],["Tenure","Leasehold<br><small>99 years from 27 Oct 2015</small>"],["Built-up","635 – 2,982 sq ft"],["Price","From RM 1.8 mil<br><small>Gross</small>"],["Price per sq ft","RM 2,125 psf<br><small>Gross</small>"],["Completion","Q1 2022"],["Land area","1.42 acres"],["Development","1 block, 52 levels, 632 units"],["Units per floor","20"],["Lifts per floor","6 lifts + 1 bomba lift"],["Car parks","1 – 4 per unit<br><small>7 car park levels + 3 basement levels</small>"],["Maintenance","RM 0.65 psf"],["Security","Multi-tier security"]],
+ note:"Prices are gross.",
+ pts:["Completed, with views of the Petronas Towers","Sky infinity pool, sky lounge and sky gym","Rooftop terrace and adventure meadow"]},
+{n:"Colonial Infinite @ Edumetro",t:"Commercial",s:"Under construction",p:"From RM 253,000",l:"Subang Jaya",ten:"Leasehold",done:"Est. Q4 2027 / Q1 2028",
+ img:["exterior","grand-lobby","reception","leisure-lounge","gym","infinity-pool","duplex-suite","duplex-mezzanine","simplex-suite","coworking"].map(f=>"photos/colonial/"+f+".jpg"),
+ cap:["Exterior","Grand lobby","Reception","Leisure lounge","Gymnasium","Infinity pool","Duplex office suite","Duplex mezzanine","Simplex office suite","Co-working space"],
+ info:[["Title","Commercial"],["Tenure","Leasehold<br><small>Expires 24 January 2104</small>"],["Price range","RM 253,000 – RM 801,000<br><small>Gross</small>"],["Price per sq ft","RM 800 – RM 904 psf<br><small>Gross</small>"],["Completion","Est. Q4 2027 / Q1 2028"],["Land area","Approx. 3.76 acres"],["Storeys","4 storeys"],["Units","261 units<br><small>Phase 1: 67 simplex office suites · Phase 2: 194 duplex office suites</small>"],["Units per floor","LG1: 133 (123 duplex, 10 simplex)<br>Ground: 110 (71 duplex, 39 simplex)<br>Ground mezzanine: 18 (18 simplex)"],["Car parks","4-storey basement car park<br><small>On a rental basis</small>"],["Maintenance","Est. RM 0.40 psf<br><small>Includes 10% sinking fund</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross. The maintenance fee and completion date are estimates.",
+ pts:["Simplex and duplex office suites from RM 253,000","Grand lobby, leisure lounge, gym and infinity pool","Co-working space within the Edumetro development"]},
+{n:"Royal Lexis",t:"Condo",s:"Under construction",p:"From RM 1,897,000",l:"KLCC",bed:"1 – 2",sz:"573 – 1,155 sq ft",ten:"Freehold",done:"Q3 2029",
+ img:["exterior","skyline-night","sky-pool","concierge-lobby","coffee-house","japanese-restaurant","sky-dining","sky-bar","rooftop-bar","ballroom","gym","type-a-bedroom","type-a-pool","type-b-bedroom","type-b-pool","type-c-bedroom","type-c-pool","type-d-living","type-d-pool","washroom"].map(f=>"photos/royal-lexis/"+f+".jpg"),
+ cap:["Exterior","KL skyline at night","Sky infinity pool","Concierge lobby","Roselle coffee house","Japanese restaurant","Sky dining","Sky bar","Rooftop bar","Sky ballroom","Gymnasium","Type A bedroom","Type A private pool","Type B bedroom","Type B private pool","Type C bedroom","Type C private pool","Type D living area","Type D suite private pool","Washroom"],
+ info:[["Title","Serviced residence (non-HDA)"],["Tenure","Freehold"],["Built-up","573 – 1,155 sq ft"],["Bedrooms","1 – 2"],["Price range","RM 1,897,000 – RM 4,418,000<br><small>Gross</small>"],["Price per sq ft","From RM 2,950 psf<br><small>Gross</small>"],["Completion","Q3 2029"],["Land area","0.71 acres"],["Units","518 units"],["Lifts","6 passenger lifts"],["Car parks","Ground floor – Level 8<br><small>No car park allocated to owners; parking is for hotel guests only</small>"],["Maintenance","RM 0.80 psf<br><small>Includes 10% sinking fund</small>"],["Security","Multi-tier security"]],
+ note:"Prices are gross. No car park bays are allocated to owners.",
+ pts:["Freehold suites in KLCC from 573 sq ft","Sky infinity pool, sky bar and rooftop bar facing the Petronas Towers","Suites with their own private pools"]},
+];
+const $=i=>document.getElementById(i);
+const wa=t=>"https://wa.me/"+NUM+"?text="+encodeURIComponent(t);
+const R=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${f})"${o?` opacity="${o}"`:""}/>`;
+const tree=(x,y,r)=>R(x-1,y,2,252-y)+`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--shade)"/>`;
+function grid(x,y,c,r,w,h,gx,gy,f){let s="";for(let j=0;j<r;j++)for(let i=0;i<c;i++)s+=R(x+i*(w+gx),y+j*(h+gy),w,h,f);return s}
+/* each building drawn in a 400x320 box, ground at y=252, light from the left */
+function condo(o){
+ const w=o.slim?84:110,x=190-w/2,top=o.slim?26:44,rows=Math.floor((196-top)/18);
+ return R(x,top,w,252-top,"wall")+R(x+w,top+8,30,244-top,"shade")+`<path d="M${x} ${top}h${w}l30 8h-${w}z" fill="var(--glass2)"/>`+
+ grid(x+10,top+16,o.slim?4:5,rows,o.slim?13:14,10,6,8,"glass")+grid(x+w+7,top+22,1,rows,16,10,0,8,"glass2")+
+ R(x-32,214,w+94,38,"wall")+R(x-32,214,w+94,3,"shade")+R(x+w/2-12,228,24,24,"shade")+
+ `<path d="M${x+w+62} 252h30L${x+w+190} 300h-40z" fill="var(--shade)" opacity=".08"/>`+`<rect x="${x-32}" y="214" width="${w+94}" height="38" fill="none" stroke="var(--shade)" stroke-width="1"/>`+
+ `<rect x="${x}" y="${top}" width="${w}" height="${214-top}" fill="none" stroke="var(--shade)" stroke-width="1"/>`
+}
+function landed(){
+ return `<path d="M84 142 170 84 256 142z" fill="var(--wall)" stroke="var(--shade)"/><path d="M170 84 256 142h52l-86-58z" fill="var(--shade)"/>`+
+ R(94,142,152,110,"wall")+R(246,142,54,110,"glass2")+`<rect x="94" y="142" width="152" height="110" fill="none" stroke="var(--shade)"/>`+
+ R(110,158,44,28,"glass")+R(186,158,44,28,"glass")+R(110,206,44,46,"glass")+R(188,210,30,42,"glass2")+R(94,194,152,2,"shade")+
+ R(18,236,364,1.5,"shade")+Array.from({length:19},(_,i)=>R(22+i*19.3,237,1.2,15,"shade")).join("")+
+ `<path d="M300 252h40l60 48h-60z" fill="var(--shade)" opacity=".08"/>`
+}
+function shop(){
+ let s=R(40,112,320,8,"shade");
+ for(let i=0;i<4;i++){const x=40+i*80;
+  s+=R(x,120,80,132,"wall")+`<rect x="${x}" y="120" width="80" height="132" fill="none" stroke="var(--shade)"/>`+grid(x+11,134,3,2,15,18,7,10,"glass")+
+  `<path d="M${x+2} 196h76l6 12H${x-4}z" fill="var(--shade)"/>`+R(x+8,208,64,44,"glass2")+R(x+39,208,2,44,"wall")}
+ return s+`<path d="M360 252h26l14 20v28H380z" fill="var(--shade)" opacity=".08"/>`
+}
+const B={Condo:condo,Landed:landed,Shoplot:shop};
+function art(o){
+ if(o.img)return `<img src="${o.img[0]}" alt="${o.n}" loading="lazy">`;
+ return `<svg viewBox="-30 -90 460 410" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of ${o.n}">`+
+ `<circle cx="${o.sun}" cy="62" r="34" fill="var(--shade)"/>`+R(28,118,64,134,"far")+R(318,86,56,166,"far")+R(0,170,40,82,"far2")+R(372,150,40,102,"far2")+
+ R(-40,252,480,80,"ground")+R(-40,252,480,1,"shade")+(B[o.t]||condo)(o)+tree(26,224,10)+tree(386,230,8)+`</svg>`
+}
+let f="All";
+/* categories: every listing is filed under its type t (any case). Known ones keep this order; a new type gets its own filter; no type goes to Other */
+const ORDER=["Condo","Landed","Shoplot","Commercial","Land","Other"];
+P.forEach(x=>{const t=String(x.t||"").trim();x.t=ORDER.find(c=>c.toLowerCase()==t.toLowerCase())||t||"Other"});
+const types=["All",...ORDER.filter(c=>P.some(x=>x.t==c)),...new Set(P.map(x=>x.t).filter(t=>!ORDER.includes(t)))];
+const count=t=>t=="All"?P.length:P.filter(x=>x.t==t).length;
+const spec=x=>[x.bed?x.bed+" bed":"",x.bath?x.bath+" bath":"",x.sz,x.ten].filter(Boolean).map(v=>`<span>${v}</span>`).join("");
+function draw(){
+ $("filters").innerHTML=types.map(t=>`<button class="tr" data-t="${t}" aria-pressed="${t==f}">${t} <sup>${count(t)}</sup></button>`).join("");
+ $("list").innerHTML=P.map((x,i)=>f!="All"&&x.t!=f?"":`<article class="item"><button class="pic" data-i="${i}" aria-label="Open ${x.n}">${art(x)}</button><div class="txt"><p class="kind tr">${[x.t,x.s].filter(Boolean).join(" · ")}</p><h3>${x.n}</h3>${x.l?`<p class="loc">${x.l}</p>`:""}<p class="price">${x.p}</p><div class="specs">${spec(x)}</div><button class="more tr" data-i="${i}">View details <span>→</span></button></div></article>`).join("");
+}
+$("filters").onclick=e=>{const t=e.target.dataset.t;if(t){f=t;draw()}};
+$("list").onclick=e=>{const c=e.target.closest("[data-i]");if(c)show(+c.dataset.i)};
+function show(i){const x=P[i];
+ const msg=`Hi Ghrici & Grey, I'm interested in ${x.n}${x.l?" in "+x.l:""}${x.p?" ("+x.p.replace(/^From/,"from")+")":""}. Could you share more details?\n\nBudget: \nPreferred unit / layout: \nBest time for a viewing: `;
+ const g=k=>{const r=(x.info||[]).find(r=>r[0]==k);return r?r[1].split("<br>")[0]:""};
+ const d=[["Built-up",x.sz||g("Built-up")],["Bedrooms",x.bed||g("Bedrooms")],["Tenure",x.ten||g("Tenure")],["Completion",x.done||g("Completion")],["Price per sq ft",g("Price per sq ft")]].filter(r=>r[1]);
+ const top=x.img?`<div class="gw"><div class="gal" id="gal">${x.img.map((u,k)=>`<img src="${u}" alt="${x.n}, ${x.cap?x.cap[k]:"photo "+(k+1)}"${k?' loading="lazy"':""}>`).join("")}</div>${x.img.length>1?`<span class="gn" id="gn">${x.cap?x.cap[0]+" · ":""}1 / ${x.img.length}</span><div class="gb"><button id="gp" aria-label="Previous photo">←</button><button id="gx" aria-label="Next photo">→</button></div>`:""}</div>`:`<div class="pic" style="cursor:default">${art(x)}</div>`;
+ $("db").innerHTML=top+`<div class="d"><p class="kind tr">${[x.t,x.s].filter(Boolean).join(" · ")}</p><h3>${x.n}</h3>${x.l?`<p class="loc">${x.l}</p>`:""}<p class="price">${x.p}</p><dl class="facts">${d.map(([k,v])=>`<div><dt class="tr">${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${x.pts&&x.pts.length?`<p class="hl tr">Highlights</p><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<a class="cta tr" target="_blank" rel="noopener" href="${wa(msg)}">Enquire on WhatsApp</a><p class="note">Ask us for the price list, floor plans and full details.</p></div>`;
+ $("fab2").href=wa(msg);
+ $("dlg").showModal();$("dlg").scrollTop=0;
+ const gl=$("gal");if(gl)gl.querySelectorAll("img").forEach(im=>{const t=()=>im.classList.toggle("fit",im.naturalHeight>im.naturalWidth||im.naturalWidth>2.1*im.naturalHeight);im.complete?t():im.onload=t});if(gl&&$("gx")){const n=x.img.length,cur=()=>Math.round(gl.scrollLeft/gl.clientWidth),go=k=>gl.scrollTo({left:((k+n)%n)*gl.clientWidth,behavior:"smooth"});
+  $("gp").onclick=()=>go(cur()-1);$("gx").onclick=()=>go(cur()+1);gl.onscroll=()=>{const k=cur();$("gn").textContent=(x.cap?x.cap[k]+" · ":"")+(k+1)+" / "+n};
+  $("dlg").onkeydown=e=>{if(e.key=="ArrowRight")go(cur()+1);if(e.key=="ArrowLeft")go(cur()-1)}}else $("dlg").onkeydown=null}
+$("x").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+const gen=wa("Hi Ghrici & Grey, I'm interested in a property.\n\nPreferred location: \nBudget: \nProperty type (condo / landed / commercial): ");
+document.querySelectorAll(".wa").forEach(a=>a.href=gen);
+draw();
+}
+</script>
+</body>
+</html>
