@@ -91,6 +91,11 @@ h2{font:400 clamp(34px,4vw,52px)/1 var(--serif);margin:0}
 .cpr{display:block;font:500 18px/1.2 var(--serif);margin-top:9px}
 .none{grid-column:1/-1;color:var(--mute);padding:40px 0}
 .filters button:disabled{opacity:.35;cursor:default}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:#111;color:#fff;padding:13px 20px;font-size:14px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;max-width:min(92vw,460px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#admbar{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:31;background:#fff;color:#111;border:1px solid #111;display:flex;gap:14px;align-items:center;padding:9px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#admbar button{all:unset;cursor:pointer;border-bottom:1px solid #111}
+.admdel{position:absolute;top:14px;left:14px;z-index:3;border:0;background:#b3261e;color:#fff;padding:11px 16px;font:400 13px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
 .fb{padding-block:clamp(40px,5vw,72px) clamp(18px,2vw,26px);align-items:baseline}
 .item{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:clamp(400px,62vh,620px);background:#f0efec}
 .item:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#111;color:#fff}
@@ -362,7 +367,7 @@ function art(o){
  `<circle cx="${o.sun}" cy="62" r="34" fill="var(--shade)"/>`+R(28,118,64,134,"far")+R(318,86,56,166,"far")+R(0,170,40,82,"far2")+R(372,150,40,102,"far2")+
  R(-40,252,480,80,"ground")+R(-40,252,480,1,"shade")+(B[o.t]||condo)(o)+tree(26,224,10)+tree(386,230,8)+`</svg>`
 }
-let f="All",ar="All",bu="All";
+let f="All",ar="All",bu="All",adm=null;
 /* featured: shown as big bands at the top; change these names to feature other listings */
 const FEATURED=["AKASA","AETAS","Ascott Star Residence"];
 /* categories: every listing is filed under its type t (any case). Known ones keep this order; a new type gets its own filter; no type goes to Other */
@@ -379,7 +384,8 @@ const ok=(x,t,a,b=bu)=>(t=="All"||x.t==t)&&(a=="All"||area(x)==a)&&BUD.find(r=>r
 const areas=[...new Set(P.map(area).filter(Boolean))].sort((a,b)=>P.filter(x=>area(x)==b).length-P.filter(x=>area(x)==a).length||a.localeCompare(b));
 const thumb=x=>x.img?x.img[0].replace(/^photos\//,"thumbs/"):"";
 const band=(x,i)=>`<article class="item"><button class="pic" data-i="${i}" aria-label="Open ${x.n}">${art(x)}</button><div class="txt"><p class="kind tr">${[x.t,x.s].filter(Boolean).join(" · ")}</p><h3>${x.n}</h3>${x.l?`<p class="loc">${x.l}</p>`:""}<p class="price">${x.p}</p><div class="specs">${spec(x)}</div><button class="more tr" data-i="${i}">View details <span>→</span></button></div></article>`;
-$("feat").innerHTML=FEATURED.map(n=>P.findIndex(x=>x.n==n)).filter(i=>i>=0).map(i=>band(P[i],i)).join("");
+function feat(){$("feat").innerHTML=FEATURED.map(n=>P.findIndex(x=>x.n==n)).filter(i=>i>=0).map(i=>band(P[i],i)).join("")}
+feat();
 function draw(){
  const n=t=>P.filter(x=>ok(x,t,ar)).length;
  $("filters").innerHTML=types.map(t=>`<button class="tr" data-t="${t}" aria-pressed="${t==f}"${n(t)?"":" disabled"}>${t} <sup>${n(t)}</sup></button>`).join("");
@@ -411,7 +417,7 @@ function show(i){const x=P[i];
  const top=x.img?`<div class="gw"><div class="gal" id="gal">${x.img.map((u,k)=>`<img src="${u}" alt="${x.n}, ${x.cap?x.cap[k]:"photo "+(k+1)}"${k?' loading="lazy"':""}>`).join("")}</div>${x.img.length>1?`<span class="gn" id="gn">${x.cap?x.cap[0]+" · ":""}1 / ${x.img.length}</span><div class="gb"><button id="gp" aria-label="Previous photo">←</button><button id="gx" aria-label="Next photo">→</button></div>`:""}</div>`:`<div class="pic" style="cursor:default">${art(x)}</div>`;
  $("db").innerHTML=top+`<div class="d"><p class="kind tr">${[x.t,x.s].filter(Boolean).join(" · ")}</p><h3>${x.n}</h3>${x.l?`<p class="loc">${x.l}</p>`:""}<p class="price">${x.p}</p><dl class="facts">${d.map(([k,v])=>`<div><dt class="tr">${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${x.pts&&x.pts.length?`<p class="hl tr">Highlights</p><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<a class="cta tr" target="_blank" rel="noopener" href="${wa(msg)}">Enquire on WhatsApp</a><p class="note">Ask us for the price list, floor plans and full details.</p></div>`;
  $("fab2").href=wa(msg);
- $("dlg").showModal();$("dlg").scrollTop=0;
+ $("dlg").showModal();$("dlg").scrollTop=0;if(adm)adm.hook(i);
  const gl=$("gal");if(gl)gl.querySelectorAll("img").forEach(im=>{const t=()=>im.classList.toggle("fit",im.naturalHeight>im.naturalWidth||im.naturalWidth>2.1*im.naturalHeight);im.complete?t():im.onload=t});if(gl&&$("gx")){const n=x.img.length,cur=()=>Math.round(gl.scrollLeft/gl.clientWidth),go=k=>gl.scrollTo({left:((k+n)%n)*gl.clientWidth,behavior:"smooth"});
   $("gp").onclick=()=>go(cur()-1);$("gx").onclick=()=>go(cur()+1);gl.onscroll=()=>{const k=cur();$("gn").textContent=(x.cap?x.cap[k]+" · ":"")+(k+1)+" / "+n};
   $("dlg").onkeydown=e=>{if(e.key=="ArrowRight")go(cur()+1);if(e.key=="ArrowLeft")go(cur()-1)}}else $("dlg").onkeydown=null}
@@ -419,6 +425,49 @@ $("x").onclick=()=>$("dlg").close();
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 const gen=wa("Hi Ghrici & Grey, I'm interested in a property.\n\nPreferred location: \nBudget: \nProperty type (condo / landed / commercial): ");
 document.querySelectorAll(".wa").forEach(a=>a.href=gen);
+
+/* Owner mode: open ghriciproperty.com/#admin on your own device and paste a GitHub access token.
+   Without that token nobody can see or use these controls. Deletions are saved straight to GitHub. */
+const REPO="Ghrici-co/ghrici-grey",API="https://api.github.com/repos/"+REPO+"/contents/";
+function toast(t,ms=5000){let e=$("toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status")}
+ ($("dlg").open?$("dlg"):document.body).appendChild(e);e.textContent=t;e.className="on";clearTimeout(e._t);e._t=setTimeout(()=>e.className="",ms)}
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+const b64e=s=>{const u=new TextEncoder().encode(s);let b="";for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b)};
+async function gh(path,opt={}){const r=await fetch(API+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+adm.tok,Accept:"application/vnd.github+json"}});
+ if(r.status==404&&(!opt.method||opt.method=="GET"))return null;if(!r.ok)throw new Error("GitHub said "+r.status);return r.json()}
+const fmt=a=>JSON.stringify(a).replace(/","/g,'", "');
+function admStart(tok){adm={tok,busy:false};document.body.classList.add("admin");
+ const bar=document.createElement("div");bar.id="admbar";bar.innerHTML='<span>Owner mode</span><button type="button" id="admx">Exit</button>';document.body.appendChild(bar);
+ $("admx").onclick=()=>{localStorage.removeItem("gg_admin");adm=null;bar.remove();document.body.classList.remove("admin");toast("Owner mode is off on this device.")};
+ adm.hook=i=>{const gw=document.querySelector("#db .gw");if(!gw)return;const b=document.createElement("button");b.type="button";b.className="admdel";b.textContent="Delete this photo";b.onclick=()=>admDel(i);gw.appendChild(b)}}
+async function admDel(i){const x=P[i],gl=$("gal");if(!gl||!adm||adm.busy)return;
+ const k=Math.round(gl.scrollLeft/gl.clientWidth),cap=x.cap?x.cap[k]:"Photo "+(k+1);
+ if(x.img.length<2){toast("This is the only photo in this listing, so it can't be deleted.");return}
+ if(!confirm('Delete "'+cap+'" from '+x.n+'?\n\nIt will be removed from the website.'))return;
+ adm.busy=true;toast("Deleting…",60000);
+ try{const f=await gh("index.html?ref=main");let s=b64d(f.content);
+  const a=s.indexOf("{n:"+JSON.stringify(x.n)+","),end=a<0?-1:s.indexOf("pts:",a);if(a<0||end<0)throw new Error("listing not found");
+  const name=x.img[k].split("/").pop().replace(/\.jpg$/,"");
+  const im=s.indexOf("img:[",a),ie=s.indexOf('"]',im)+2;if(im<0||im>end)throw new Error("photos not found");
+  const arr=JSON.parse(s.slice(im+4,ie)),j=arr.indexOf(name);if(j<0)throw new Error("photo not found, refresh the page");
+  arr.splice(j,1);s=s.slice(0,im+4)+fmt(arr)+s.slice(ie);
+  const cm=s.indexOf("cap:[",a);if(cm>=0&&cm<s.indexOf("pts:",a)){const ce=s.indexOf('"]',cm)+2,c=JSON.parse(s.slice(cm+4,ce));c.splice(j,1);s=s.slice(0,cm+4)+fmt(c)+s.slice(ce)}
+  const msg='Remove "'+cap+'" from '+x.n;
+  await gh("index.html",{method:"PUT",body:JSON.stringify({message:msg,content:b64e(s),sha:f.sha,branch:"main"})});
+  for(const path of [x.img[k],...(k==0?[x.img[0].replace(/^photos\//,"thumbs/")]:[])]){
+   try{const pf=await gh(path+"?ref=main");if(pf)await gh(path,{method:"DELETE",body:JSON.stringify({message:msg,sha:pf.sha,branch:"main"})})}catch(e){}}
+  x.img.splice(k,1);if(x.cap)x.cap.splice(k,1);draw();feat();show(i);
+  const g2=$("gal");if(g2)g2.scrollLeft=Math.min(k,x.img.length-1)*g2.clientWidth;
+  toast("Deleted and saved. The live website updates in a few minutes.")}
+ catch(e){toast("Couldn't delete: "+e.message+". Nothing was changed.")}
+ finally{if(adm)adm.busy=false}}
+async function admLogin(){const t=(prompt("Owner mode\n\nPaste your GitHub access token:")||"").trim();if(!t)return;
+ try{const r=await fetch("https://api.github.com/repos/"+REPO,{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"}}),j=await r.json();
+  if(!r.ok||!j.permissions||!j.permissions.push)throw 0;localStorage.setItem("gg_admin",t);admStart(t);toast("Owner mode is on. Open any listing to delete photos.")}
+ catch(e){toast("That token doesn't have access to the website. Nothing changed.")}}
+function admHash(){if(location.hash=="#admin"){history.replaceState(null,"",location.pathname+location.search);if(!adm)admLogin()}}
+if(localStorage.getItem("gg_admin"))admStart(localStorage.getItem("gg_admin"));
+admHash();window.addEventListener("hashchange",admHash);
 draw();
 }
 </script>
